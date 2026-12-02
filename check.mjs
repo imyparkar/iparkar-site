@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const newPages=['resources/study-courses/index.html','resources/study-courses/asp/index.html','resources/study-courses/csp/index.html','resources/study-courses/pmp/index.html','resources/sat/index.html','resources/learning-resources/index.html',...['asp','csp','cih','ges-epi','qep','cit','pmp'].map(c=>`practice-exams/${c}/index.html`)];
+const newPages=['resources/study-courses/index.html','resources/study-courses/asp/index.html','resources/study-courses/csp/index.html','resources/study-courses/cih/index.html','resources/study-courses/pmp/index.html','resources/sat/index.html','resources/learning-resources/index.html',...['asp','csp','cih','ges-epi','qep','cit','pmp'].map(c=>`practice-exams/${c}/index.html`)];
 const pages=[...newPages,'contact/index.html','verify/index.html','resources/reference-books/index.html','certificate-courses/nebosh/index.html','certificate-courses/iosh/index.html','certificate-courses/level-3/index.html','certificate-courses/level-6/index.html','certificate-courses/membership-pathways/index.html','certification-pathways/environmental/epi/index.html','certification-pathways/environmental/qep/index.html','certification-pathways/safety/asp/index.html','certification-pathways/safety/csp/index.html','certification-pathways/safety/cfps/index.html','certification-pathways/industrial-hygiene/cih/index.html','certificate-courses/bohs/index.html','certification-pathways/industrial-hygiene/certoh/index.html','certification-pathways/select/index.html','certification-pathways/safety/index.html','certification-pathways/industrial-hygiene/index.html','certification-pathways/environmental/index.html','certification-pathways/training/index.html','certification-pathways/training/cit/index.html','certification-pathways/project-management/index.html','certification-pathways/project-management/pmp/index.html','index.html','about/index.html','certification-pathways/index.html','certificate-courses/index.html','resources/index.html','live-quiz/index.html','practice-exams/index.html'];
 const titles=new Set(), descriptions=new Set();
 for (const path of pages) {
@@ -14,7 +14,7 @@ for (const path of pages) {
  // Navigation: only Resources and Practice Exam have dropdown toggles, in the requested order.
  const toggles=[...html.matchAll(/aria-label="([^"]+) menu" data-nav-toggle/g)].map(m=>m[1]); assert.deepEqual(toggles,['Resources','Practice Exam'],`${path}: toggles`);
  const menu=id=>{const m=html.match(new RegExp(`id="nav-menu-${id}">([\\s\\S]*?)</div></li>`)); return [...m[1].matchAll(/class="nav-menu__link[^"]*" href="([^"]+)"/g)].map(x=>x[1]);};
- assert.deepEqual(menu('resources'),['/resources/study-courses/','/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/pmp/','/resources/sat/','/resources/reference-books/','/resources/learning-resources/'],`${path}: resources menu`);
+ assert.deepEqual(menu('resources'),['/resources/study-courses/','/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/sat/','/resources/reference-books/','/resources/learning-resources/'],`${path}: resources menu`);
  assert.deepEqual(menu('practice'),['asp','csp','cih','ges-epi','qep','cit','pmp'].map(c=>`/practice-exams/${c}/`),`${path}: practice menu`);
  assert(html.includes('href="/resources/" ') || html.includes('href="/resources/">'), `${path}: Resources label links to overview`);
  assert(html.includes('src="/nav.js"'),`${path}: nav.js`);
@@ -36,10 +36,10 @@ assert(fs.readFileSync('certificate-courses/bohs/index.html','utf8').includes('M
 {const h=fs.readFileSync('certificate-courses/iosh/index.html','utf8'); assert(h.indexOf('id="iosh-certificate"')<h.indexOf('id="iosh-diploma"'),'IOSH Level 3 card first');}
 for(const p of ['terms','privacy','refunds']){const h=fs.readFileSync(p+'.html','utf8'); assert(h.includes(`rel="canonical" href="https://iparkar.com/${p}"`),p+': canonical'); assert(!/href="[^"]*\.html"/.test(h),p+': .html link');}
 assert(!fs.readFileSync('live-quiz/index.html','utf8').includes('<iframe')); // click-to-load only
-assert.equal((fs.readFileSync('sitemap.xml','utf8').match(/<loc>/g)||[]).length,47);
+assert.equal((fs.readFileSync('sitemap.xml','utf8').match(/<loc>/g)||[]).length,48);
 {const sm=fs.readFileSync('sitemap.xml','utf8'); for(const p of newPages) assert(sm.includes(`<loc>https://iparkar.com/${p.replace(/index\.html$/,'')}</loc>`),'sitemap '+p);}
 // Resources overview links to all four courses and both resource pages; practice overview lists all seven packages.
-{const h=fs.readFileSync('resources/index.html','utf8'); for(const r of ['/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/pmp/','/resources/sat/','/resources/reference-books/','/resources/learning-resources/']) assert(h.split('<main')[1].includes(`href="${r}"`),'resources overview → '+r);
+{const h=fs.readFileSync('resources/index.html','utf8'); for(const r of ['/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/sat/','/resources/reference-books/','/resources/learning-resources/']) assert(h.split('<main')[1].includes(`href="${r}"`),'resources overview → '+r);
  for(const id of ['study-courses','study-guides','free-courses']) assert(h.includes(`id="${id}"`),'old anchor #'+id);}
 {const h=fs.readFileSync('practice-exams/index.html','utf8').split('<main')[1]; for(const c of ['asp','csp','cih','ges-epi','qep','cit','pmp']) assert(h.includes(`href="/practice-exams/${c}/"`),'practice overview → '+c); assert(h.includes('id="sample"'));}
 // PMP practice exam: on sale at the ASP/CSP exam-tier prices, buying through app.iparkar.com/courses/PMP?plan=<days>.
@@ -52,3 +52,11 @@ assert.equal((fs.readFileSync('sitemap.xml','utf8').match(/<loc>/g)||[]).length,
  assert(fs.readFileSync('practice-exams/ges-epi/index.html','utf8').includes('https://app.iparkar.com/courses/EPI?plan=180'));}
 for(const p of ['terms.html','privacy.html','refunds.html','404.html']){const h=fs.readFileSync(p,'utf8'); assert(h.includes('data-nav-toggle')&&h.includes('src="/nav.js"'),p+': shared header');}
 console.log('Passed: '+pages.length+' pages checked for titles, descriptions, H1s, canonical links, structured data and local links; legal pages use clean canonical URLs.');
+// CIH study course (CIH SPS Course/CLAUDE.md §12): page, links from the study-courses grid, the CIH practice exam and the CIH pathway card.
+{const h=fs.readFileSync('resources/study-courses/cih/index.html','utf8');
+ assert(h.includes('<title>CIH Self Paced Study Course | CIH® exam preparation | iParkar Learning</title>'),'CIH course title');
+ assert(h.includes('data-local-price="SPS"') && h.includes('Board for Global EHS Credentialing (BGC)'),'CIH price and BGC mark');
+ assert((h.match(/class="module-list__num"/g)||[]).length===17,'CIH outline has 17 modules');
+ for (const f of ['resources/study-courses/index.html','practice-exams/cih/index.html','certification-pathways/industrial-hygiene/cih/index.html'])
+   assert(fs.readFileSync(f,'utf8').split('<main')[1].includes('href="/resources/study-courses/cih/"'), f+' → CIH course');
+ assert(fs.readFileSync('sitemap.xml','utf8').includes('https://iparkar.com/resources/study-courses/cih/'),'sitemap has CIH course');}

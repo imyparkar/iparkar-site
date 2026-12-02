@@ -55,6 +55,7 @@ window.SITE = {
       { id: "studyCourses", label: "Self-paced Study Courses", href: "/resources/study-courses/", children: [
         { id: "aspCourse", label: "ASP Course",      href: "/resources/study-courses/asp/" },
         { id: "cspCourse", label: "CSP Course",      href: "/resources/study-courses/csp/" },
+        { id: "cihCourse", label: "CIH Course",      href: "/resources/study-courses/cih/", status: "New" },
         { id: "pmpCourse", label: "PMP Prep Course", href: "/resources/study-courses/pmp/", status: "New" },
       ] },
       { id: "sat",      label: "Systematic Approach to Training (SAT)", href: "/resources/sat/" },
@@ -290,6 +291,7 @@ window.SITE = {
         name: "Certified Industrial Hygienist®",
         body: "BGC (Board for Global EHS Credentialing)",
         officialUrl: "https://gobgc.org/cih/",
+        prepCta: { label: "View the CIH study course", href: "/resources/study-courses/cih/" },
         lastChecked: "24 Oct 2026",
         summary: "The leading credential for industrial hygiene and occupational and environmental health and safety (OEHS) professionals who anticipate, recognise, evaluate and control workplace health hazards.",
         requirements: [

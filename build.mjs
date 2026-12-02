@@ -252,9 +252,9 @@ const studyCourses = [
   list:['Every chapter online, in short sections with worked examples','Practice activities with instant feedback after each section','Formula sheet for each domain; progress saved on any device','CSP® Exam Study Guide PDF (Edition 1, 1,173 pages) to download'],
   mark:'CSP® is a registered mark of the Board of Certified Safety Professionals (BCSP), which has not reviewed or endorsed this course. Practice activities are original items, not actual exam items.'},
  // CIH Self Paced Study Course (LMS course CIH-SPS, repo iparkar-lms, branch feat/cih-sps-course). Owner decisions D1–D7,
- // 2 Dec 2026 (CIH SPS Course/CLAUDE.md §12). `open:false` shows "Coming soon" until the acceptance checklist passes (D6).
+ // 2 Dec 2026 (CIH SPS Course/CLAUDE.md §12). Opened 2 Dec 2026 after the acceptance checklist (D6).
  {id:'cih',route:'cihCourse',code:'CIH',tone:'coral',slug:'cih-sps',title:'CIH Self Paced Study Course',short:'CIH Course',exam:'Certified Industrial Hygienist (CIH®)',
-  blueprint:'BGC CIH Exam Blueprint · 3 domains · 17 chapters',trial:7,guide:'CIH® Exam Study Guide PDF (Edition 1, 638 pages)',open:false,price:{code:'SPS',usd:120},practice:'pxCIH',
+  blueprint:'BGC CIH Exam Blueprint · 3 domains · 17 chapters',trial:7,guide:'CIH® Exam Study Guide PDF (Edition 1, 638 pages)',open:true,price:{code:'SPS',usd:120},practice:'pxCIH',
   lead:'All 17 BGC subject areas, taught chapter by chapter online, with 112 step-by-step worked calculations, knowledge checks and the matching exam study guide PDF.',
   list:['17 modules, one per BGC subject area, in short sections','112 worked calculations with step reveal and the TI-30XS calculator','Knowledge checks in every section and a 10-question quiz to finish each module','CIH® Exam Study Guide PDF (Edition 1, 638 pages) to download','Certificate of completion, 40 contact hours (4.0 CEU) — with purchased access, not on the free trial'],
   mark:'CIH® is a registered mark of the Board for Global EHS Credentialing (BGC), which has not reviewed or endorsed this course. ACGIH®, TLV® and BEI® are registered trademarks of the American Conference of Governmental Industrial Hygienists. Knowledge checks are original items, not actual exam items.'},

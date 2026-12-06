@@ -59,7 +59,7 @@ window.SITE = {
         { id: "pmpCourse", label: "PMP Prep Course", href: "/resources/study-courses/pmp/", status: "New" },
       ] },
       { id: "sat",      label: "Systematic Approach to Training (SAT)", href: "/resources/sat/" },
-      { id: "ohf",      label: "Foundations of Occupational Hygiene", href: "/resources/#free-oh", status: "New" },
+      { id: "ohf",      label: "Foundations of Occupational Hygiene", href: "/resources/occupational-hygiene/", status: "New" },
       { id: "books",    label: "Reference Books",    href: "/resources/reference-books/" },
       { id: "learning", label: "Learning Resources", href: "/resources/learning-resources/" },
     ] },

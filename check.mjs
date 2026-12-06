@@ -14,7 +14,7 @@ for (const path of pages) {
  // Navigation: only Resources and Practice Exam have dropdown toggles, in the requested order.
  const toggles=[...html.matchAll(/aria-label="([^"]+) menu" data-nav-toggle/g)].map(m=>m[1]); assert.deepEqual(toggles,['Resources','Practice Exam'],`${path}: toggles`);
  const menu=id=>{const m=html.match(new RegExp(`id="nav-menu-${id}">([\\s\\S]*?)</div></li>`)); return [...m[1].matchAll(/class="nav-menu__link[^"]*" href="([^"]+)"/g)].map(x=>x[1]);};
- assert.deepEqual(menu('resources'),['/resources/study-courses/','/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/sat/','/resources/reference-books/','/resources/learning-resources/'],`${path}: resources menu`);
+ assert.deepEqual(menu('resources'),['/resources/study-courses/','/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/sat/','/resources/#free-oh','/resources/reference-books/','/resources/learning-resources/'],`${path}: resources menu`);
  assert.deepEqual(menu('practice'),['asp','csp','cih','ges-epi','qep','cit','pmp'].map(c=>`/practice-exams/${c}/`),`${path}: practice menu`);
  assert(html.includes('href="/resources/" ') || html.includes('href="/resources/">'), `${path}: Resources label links to overview`);
  assert(html.includes('src="/nav.js"'),`${path}: nav.js`);
@@ -40,6 +40,7 @@ assert.equal((fs.readFileSync('sitemap.xml','utf8').match(/<loc>/g)||[]).length,
 {const sm=fs.readFileSync('sitemap.xml','utf8'); for(const p of newPages) assert(sm.includes(`<loc>https://iparkar.com/${p.replace(/index\.html$/,'')}</loc>`),'sitemap '+p);}
 // Resources overview links to all four courses and both resource pages; practice overview lists all seven packages.
 {const h=fs.readFileSync('resources/index.html','utf8'); for(const r of ['/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/sat/','/resources/reference-books/','/resources/learning-resources/']) assert(h.split('<main')[1].includes(`href="${r}"`),'resources overview → '+r);
+{const h=fs.readFileSync('resources/index.html','utf8'); assert(h.includes('id="free-oh"')&&h.includes('href="https://app.iparkar.com/free/ohf"'),'resources → free OH course card');}
  for(const id of ['study-courses','study-guides','free-courses']) assert(h.includes(`id="${id}"`),'old anchor #'+id);}
 {const h=fs.readFileSync('practice-exams/index.html','utf8').split('<main')[1]; for(const c of ['asp','csp','cih','ges-epi','qep','cit','pmp']) assert(h.includes(`href="/practice-exams/${c}/"`),'practice overview → '+c); assert(h.includes('id="sample"'));}
 // PMP practice exam: on sale at the ASP/CSP exam-tier prices, buying through app.iparkar.com/courses/PMP?plan=<days>.

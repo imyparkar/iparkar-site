@@ -919,6 +919,9 @@ body:not(:has(.book-section:target)) .book-tab--all { background:var(--midnight)
 .pay-methods { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 24px 0 0; font-size: 14px; color: var(--graphite); }
 .pay-methods img { height: 29px; width: auto; margin: 3px; flex: none; }
 .pay-methods--card { margin-top: 16px; font-size: 13px; }
+.pay-methods__group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.pay-methods__group > span { display: inline-flex; align-items: center; }
+.pay-methods__text { margin: 0 6px; font-weight: 600; color: var(--ink, inherit); white-space: nowrap; }
 
 /* About: founder */
 .company-about .founder { margin-top:32px; padding:32px; background:var(--white); border:1px solid var(--border-hairline); border-radius:var(--radius-card); }

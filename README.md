@@ -4,7 +4,7 @@ Static website deployed with Cloudflare Workers Builds. Public pages contain the
 
 ## Pages and navigation
 
-Home (`/`, Dec 2026 redesign, direction B "modern learning platform"): hero with an illustrated mock exam screen, a "Find your next qualification" area picker (radio buttons, CSS `:has()` only, no JavaScript; without `:has()` every area shows), featured ASP/CSP and PMP® study courses, four learning-option cards, learning resources and a closing free-questions band. Data lives in `homeAreas`, `homeOptions` and `homeResources` in `build.mjs`; styles are the `.hp-` block at the end of `styles.css`.
+Home (`/`, Dec 2026 redesign, direction B "modern learning platform"): navy hero with a real screenshot of the ASP free sample workspace (`assets/home/free-sample-asp.webp`, taken from this site; retake it if the workspace changes), a "Find your next qualification" area picker (radio buttons, CSS `:has()` only, no JavaScript; without `:has()` every area shows), featured ASP/CSP and PMP® study courses, a "How qualifications build on each other" route diagram (`homeRoutes`), four learning options, learning resources and a closing free-questions band. Data lives in `homeAreas`, `homeOptions` and `homeResources` in `build.mjs`; styles are the `.hp-` block at the end of `styles.css`. Credential code pills (`hpCode`) reuse the practice-exam colours: ASP marigold, CSP sky-wash, CIH coral, GES/EPI moss, QEP forest, CIT midnight, PMP peach.
 
 Home, Certification pathways, Certificate courses, Live Quiz, Resources, Practice exam, About us.
 

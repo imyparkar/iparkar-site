@@ -1679,3 +1679,26 @@ html:not(.js) .nav-group:hover > .nav-menu, html:not(.js) .nav-group:focus-withi
  .hp-mock__body { padding:16px; }
  .hp-mock__q { font-size:16px; }
 }
+
+/* Home colour pass (Dec 2026): navy hero, navy-and-gold picker result, gold closing band. */
+.hp-hero { margin-top:24px; padding:56px; border-radius:20px; background:var(--midnight); color:var(--white); min-height:0; }
+.hp-hero .hp-hero__title { color:var(--white); }
+.hp-hero .hp-hero__lead { color:#c9cce0; }
+.hp-hero .hp-tag { background:var(--marigold); color:var(--midnight); }
+.hp-hero .hp-facts li { background:transparent; border-color:rgba(255,255,255,.22); color:#dfe1ee; }
+.hp-hero .hp-mock__screen { color:var(--ink); border-color:transparent; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+.hp-hero .hp-mock__bar { background:#0b1550; border-bottom:1px solid rgba(255,255,255,.08); }
+.hp-hero .hp-mock figcaption { color:#b9bdd6; }
+.hp-hero a:focus-visible { outline-color:var(--marigold); }
+.hp-picker__cell--main { background:var(--midnight); color:var(--white); }
+.hp-picker__cell--main strong { color:var(--marigold); }
+.hp-picker__cell--main span:not(.hp-picker__label), .hp-picker__cell--main .hp-picker__label { color:#c9cce0; }
+.hp-picker__cell--main .hp-picker__more { color:var(--white); }
+.hp-picker__cell--main:focus-visible { outline-color:var(--action-blue); }
+.hp-picker__cell:not(.hp-picker__cell--main) { background:var(--sky-tint); border-color:transparent; }
+.hp-picker__cell:not(.hp-picker__cell--main):hover { border-color:var(--midnight); }
+.hp-cta { background:var(--marigold); color:var(--midnight); }
+.hp-cta p { color:#3a2c00; }
+.hp-cta a:focus-visible { outline-color:var(--midnight); }
+.hp-cta .ip-btn--ghost { background:var(--white); color:var(--midnight); }
+@media (max-width:900px) { .hp-hero { padding:28px 24px; margin-top:12px; } }

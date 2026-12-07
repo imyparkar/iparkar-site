@@ -4,6 +4,8 @@ Static website deployed with Cloudflare Workers Builds. Public pages contain the
 
 ## Pages and navigation
 
+Home (`/`, Dec 2026 redesign, direction B "modern learning platform"): hero with an illustrated mock exam screen, a "Find your next qualification" area picker (radio buttons, CSS `:has()` only, no JavaScript; without `:has()` every area shows), featured ASP/CSP and PMP® study courses, four learning-option cards, learning resources and a closing free-questions band. Data lives in `homeAreas`, `homeOptions` and `homeResources` in `build.mjs`; styles are the `.hp-` block at the end of `styles.css`.
+
 Home, Certification pathways, Certificate courses, Live Quiz, Resources, Practice exam, About us.
 
 - `/` — overview
@@ -58,7 +60,7 @@ PMP® course prices are in `COURSE_PRICES` in `regional-prices.js` and must equa
 - Page titles rise in word by word and highlights sweep in; breadcrumbs, leads and hero banners fade in on load; side panels (price box, pathway card, quiz stats) slide in.
 - Below the title, each section appears once as it scrolls into view. Grids, step strips, lists and plan cards come in one item after another; table rows follow each other.
 - Link cards lift and tilt slightly on hover, arrows slide, "Your next step" pills pulse once, live-quiz buttons get a pulsing dot, and the Live Quiz stats count up.
-- Home page extras: 01–03 count up with drawn lines, the study-course pill shines and "35" counts up, Answer / Review / Try again cycles while visible.
+- Home page extras: none since the Dec 2026 home redesign; the hero and sections use the generic reveal. The old 01–03, study-course pill and Answer / Review hooks are guarded and do nothing on the new home page.
 - Blocks that hold fixed or sticky parts (plan buy bar, reference-book tabs, the free-exam workspace) are never moved; their children animate instead. The practice plan cards keep their own existing motion.
 - Nothing runs with reduced motion turned on, and pages are fully visible without JavaScript. Once an item has arrived, its animation classes are removed so the site's own hover styles apply.
 

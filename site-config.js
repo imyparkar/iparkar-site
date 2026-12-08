@@ -41,36 +41,75 @@ window.SITE = {
     { id: "about",          label: "About us",               show: true },
   ],
 
+  /* ---------- Certification colours (Dec 2026) ----------
+     ONE dedicated colour per certification and certificate course. build.mjs turns
+     this list into the .cert--<id> classes in styles.css, and every card band, tab,
+     chip, pill, menu dot and pathway diagram for that credential uses it. Pick a new
+     colour for a new credential; never reuse one. `ink` is the text colour on it. */
+  certColors: {
+    asp:                  { label: "ASP",              hex: "#FFB110", ink: "#000000", name: "Marigold" },
+    csp:                  { label: "CSP",              hex: "#62AEF0", ink: "#000000", name: "Sky" },
+    cih:                  { label: "CIH",              hex: "#F64932", ink: "#000000", name: "Coral" },
+    cfps:                 { label: "CFPS",             hex: "#A3161C", ink: "#FFFFFF", name: "Fire red" },
+    qep:                  { label: "QEP",              hex: "#2E6F40", ink: "#FFFFFF", name: "Forest" },
+    epi:                  { label: "GES/EPI",          hex: "#9CC54A", ink: "#000000", name: "Moss" },
+    cit:                  { label: "CIT",              hex: "#F6D5B8", ink: "#000000", name: "Peach" },
+    pmp:                  { label: "PMP",              hex: "#7C4DDB", ink: "#FFFFFF", name: "Violet" },
+    certoh:               { label: "ICertOH",          hex: "#0B7A7A", ink: "#FFFFFF", name: "Teal" },
+    bohs:                 { label: "BOHS modules",     hex: "#4E6E81", ink: "#FFFFFF", name: "Slate" },
+    igc:                  { label: "NEBOSH IGC",       hex: "#E8559A", ink: "#000000", name: "Pink" },
+    "nebosh-diploma":     { label: "NEBOSH Diploma",   hex: "#6A1B4D", ink: "#FFFFFF", name: "Plum" },
+    "nebosh-env-diploma": { label: "NEBOSH Env Diploma", hex: "#5E7D1E", ink: "#FFFFFF", name: "Olive" },
+    "iosh-certificate":   { label: "IOSH Level 3",     hex: "#2A55C9", ink: "#FFFFFF", name: "Cobalt" },
+    "iosh-diploma":       { label: "IOSH Level 6",     hex: "#3B2A7A", ink: "#FFFFFF", name: "Indigo" },
+    certiosh:             { label: "CertIOSH",         hex: "#FF7A2F", ink: "#000000", name: "Orange" },
+    cmiosh:               { label: "CMIOSH",           hex: "#02093A", ink: "#FFFFFF", name: "Midnight" },
+    cfiosh:               { label: "CFIOSH",           hex: "#8A6A2B", ink: "#FFFFFF", name: "Bronze" },
+  },
+
   /* ---------- Top navigation (desktop and mobile share this list) ----------
      Items with `menu` get a dropdown (desktop) or an expandable group (mobile);
      the label itself always opens the overview page. Only Resources and
      Practice Exam have menus. A menu entry with `children` is a group heading
      that also links to its own page. `status` shows a small label. */
   nav: [
-    { id: "home",           label: "Home",                   href: "/" },
-    { id: "certifications", label: "Certification pathways", href: "/certification-pathways/" },
-    { id: "courses",        label: "Certificate courses",    href: "/certificate-courses/" },
-    { id: "quiz",           label: "Live Quiz",              href: "/live-quiz/" },
-    { id: "resources",      label: "Resources",              href: "/resources/", menu: [
-      { id: "studyCourses", label: "Self-paced Study Courses", href: "/resources/study-courses/", children: [
-        { id: "aspCourse", label: "ASP Course",      href: "/resources/study-courses/asp/" },
-        { id: "cspCourse", label: "CSP Course",      href: "/resources/study-courses/csp/" },
-        { id: "cihCourse", label: "CIH Course",      href: "/resources/study-courses/cih/", status: "New" },
-        { id: "pmpCourse", label: "PMP Prep Course", href: "/resources/study-courses/pmp/", status: "New" },
+    { id: "certifications", label: "Pathways", href: "/certification-pathways/", allLabel: "Compare all pathways", menu: [
+      { id: "selection", label: "Professional certifications", href: "/certification-pathways/select/", desc: "BCSP, BGC, NFPA and PMI credentials", children: [
+        { id: "safety",            label: "Safety · ASP, CSP, CFPS",       href: "/certification-pathways/safety/", dots: ["asp","csp","cfps"] },
+        { id: "hygiene",           label: "Industrial hygiene · CIH, ICertOH", href: "/certification-pathways/industrial-hygiene/", dots: ["cih","certoh"] },
+        { id: "environmental",     label: "Environmental · QEP, EPI",      href: "/certification-pathways/environmental/", dots: ["qep","epi"] },
+        { id: "training",          label: "Training · CIT",                href: "/certification-pathways/training/", dots: ["cit"] },
+        { id: "projectManagement", label: "Project management · PMP",      href: "/certification-pathways/project-management/", dots: ["pmp"] },
       ] },
-      { id: "sat",      label: "Systematic Approach to Training (SAT)", href: "/resources/sat/" },
-      { id: "ohf",      label: "Foundations of Occupational Hygiene", href: "/resources/occupational-hygiene/", status: "New" },
-      { id: "books",    label: "Reference Books",    href: "/resources/reference-books/" },
-      { id: "learning", label: "Learning Resources", href: "/resources/learning-resources/" },
+      { id: "courses", label: "Certificate courses", href: "/certificate-courses/", desc: "NEBOSH, IOSH and BOHS qualifications", children: [
+        { id: "level3",      label: "Level 3 certificates",  href: "/certificate-courses/level-3/", dots: ["igc","iosh-certificate"] },
+        { id: "level6",      label: "Level 6 diplomas",      href: "/certificate-courses/level-6/", dots: ["nebosh-diploma","iosh-diploma","nebosh-env-diploma"] },
+        { id: "memberships", label: "Membership pathways",   href: "/certificate-courses/membership-pathways/", dots: ["certiosh","cmiosh","cfiosh","certoh"] },
+      ] },
     ] },
-    { id: "practice",       label: "Practice Exam",          href: "/practice-exams/", menu: [
-      { id: "pxASP", label: "ASP",     href: "/practice-exams/asp/" },
-      { id: "pxCSP", label: "CSP",     href: "/practice-exams/csp/" },
-      { id: "pxCIH", label: "CIH",     href: "/practice-exams/cih/" },
-      { id: "pxEPI", label: "GES/EPI", href: "/practice-exams/ges-epi/" },
-      { id: "pxQEP", label: "QEP",     href: "/practice-exams/qep/" },
-      { id: "pxCIT", label: "CIT",     href: "/practice-exams/cit/" },
-      { id: "pxPMP", label: "PMP",     href: "/practice-exams/pmp/", status: "New" },
+    { id: "resources",      label: "Resources",              href: "/resources/", allLabel: "All resources", menu: [
+      { id: "studyCourses", label: "Self-paced Study Courses", href: "/resources/study-courses/", desc: "Paid courses with a free trial", children: [
+        { id: "aspCourse", label: "ASP Course",      href: "/resources/study-courses/asp/", dots: ["asp"] },
+        { id: "cspCourse", label: "CSP Course",      href: "/resources/study-courses/csp/", dots: ["csp"] },
+        { id: "cihCourse", label: "CIH Course",      href: "/resources/study-courses/cih/", dots: ["cih"], status: "New" },
+        { id: "pmpCourse", label: "PMP Prep Course", href: "/resources/study-courses/pmp/", dots: ["pmp"], status: "New" },
+      ] },
+      { id: "freeCourses", label: "Free courses", href: "/resources/#free-courses", desc: "Free with an iParkar account, with a certificate", children: [
+        { id: "sat",      label: "Systematic Approach to Training", href: "/resources/sat/" },
+        { id: "ohf",      label: "Foundations of Occupational Hygiene", href: "/resources/occupational-hygiene/", status: "New" },
+      ] },
+      { id: "books",    label: "Reference Books",    href: "/resources/reference-books/", desc: "What to read for each exam" },
+      { id: "learning", label: "Learning Resources", href: "/resources/learning-resources/", desc: "Official BCSP, BGC and BOHS guidance" },
+      { id: "quiz",     label: "Live HSE Quiz",      href: "/live-quiz/", desc: "Run a live quiz for your team" },
+    ] },
+    { id: "practice",       label: "Practice exams",         href: "/practice-exams/", allLabel: "Compare all practice exams", menu: [
+      { id: "pxASP", label: "ASP",     href: "/practice-exams/asp/", dots: ["asp"], desc: "Associate Safety Professional" },
+      { id: "pxCSP", label: "CSP",     href: "/practice-exams/csp/", dots: ["csp"], desc: "Certified Safety Professional" },
+      { id: "pxCIH", label: "CIH",     href: "/practice-exams/cih/", dots: ["cih"], desc: "Certified Industrial Hygienist" },
+      { id: "pxEPI", label: "GES/EPI", href: "/practice-exams/ges-epi/", dots: ["epi"], desc: "General Environmental Science" },
+      { id: "pxQEP", label: "QEP",     href: "/practice-exams/qep/", dots: ["qep"], desc: "Qualified Environmental Professional" },
+      { id: "pxCIT", label: "CIT",     href: "/practice-exams/cit/", dots: ["cit"], desc: "Certified Instructional Trainer" },
+      { id: "pxPMP", label: "PMP",     href: "/practice-exams/pmp/", dots: ["pmp"], desc: "Project Management Professional", status: "New" },
     ] },
     { id: "about",          label: "About us",               href: "/about/" },
   ],

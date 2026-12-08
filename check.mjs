@@ -11,10 +11,10 @@ for (const path of pages) {
  assert(html.includes('rel="canonical"')); assert(!html.includes('noindex'));
  const url='/'+path.replace(/index\.html$/,''); const inNav=html.includes(`href="${url}" aria-current="page"`);
  assert.equal((html.match(/aria-current="page"/g)||[]).length,(inNav?1:0)+(path==='index.html'?0:1),`${path}: aria-current`);
- // Navigation: only Resources and Practice Exam have dropdown toggles, in the requested order.
- const toggles=[...html.matchAll(/aria-label="([^"]+) menu" data-nav-toggle/g)].map(m=>m[1]); assert.deepEqual(toggles,['Resources','Practice Exam'],`${path}: toggles`);
- const menu=id=>{const m=html.match(new RegExp(`id="nav-menu-${id}">([\\s\\S]*?)</div></li>`)); return [...m[1].matchAll(/class="nav-menu__link[^"]*" href="([^"]+)"/g)].map(x=>x[1]);};
- assert.deepEqual(menu('resources'),['/resources/study-courses/','/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/sat/','/resources/occupational-hygiene/','/resources/reference-books/','/resources/learning-resources/'],`${path}: resources menu`);
+ // Navigation (Dec 2026): Pathways, Resources and Practice exams have dropdown menus, in this order.
+ const toggles=[...html.matchAll(/aria-label="([^"]+) menu" data-nav-toggle/g)].map(m=>m[1]); assert.deepEqual(toggles,['Pathways','Resources','Practice exams'],`${path}: toggles`);
+ const menu=id=>{const m=html.match(new RegExp(`id="nav-menu-${id}">([\\s\\S]*?)</div></li>`)); return [...m[1].matchAll(/class="nav-(?:menu__link|col__head)[^"]*" href="([^"]+)"/g)].map(x=>x[1]);};
+ assert.deepEqual(menu('resources'),['/resources/study-courses/','/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/#free-courses','/resources/sat/','/resources/occupational-hygiene/','/resources/reference-books/','/resources/learning-resources/','/live-quiz/'],`${path}: resources menu`);
  assert.deepEqual(menu('practice'),['asp','csp','cih','ges-epi','qep','cit','pmp'].map(c=>`/practice-exams/${c}/`),`${path}: practice menu`);
  assert(html.includes('href="/resources/" ') || html.includes('href="/resources/">'), `${path}: Resources label links to overview`);
  assert(html.includes('src="/nav.js"'),`${path}: nav.js`);

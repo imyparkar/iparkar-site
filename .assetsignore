@@ -13,3 +13,4 @@ package-lock.json
 .assetsignore
 worker.js
 free-sample/
+diagrams/

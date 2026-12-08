@@ -34,8 +34,7 @@ const badge = (id, code, name, size = 'lg') => `<div class="badge badge--${size}
     <linearGradient id="g-${id}-${size}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${light(CC[id].hex, 0.22)}"/><stop offset="0.55" stop-color="${CC[id].hex}"/><stop offset="1" stop-color="${dark(CC[id].hex, 0.28)}"/></linearGradient>
     <linearGradient id="s-${id}-${size}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <path d="M60 178 L44 226 L72 212 L86 230 L98 186 Z" fill="${dark(CC[id].hex, 0.35)}"/><path d="M140 178 L156 226 L128 212 L114 230 L102 186 Z" fill="${dark(CC[id].hex, 0.35)}"/>
-    <path d="M100 6 L184 36 V104 C184 150 148 182 100 200 C52 182 16 150 16 104 V36 Z" fill="url(#g-${id}-${size})"/>
-    <path d="M100 6 L184 36 V104 C184 150 148 182 100 200 C52 182 16 150 16 104 V36 Z" fill="url(#s-${id}-${size})"/>
+    <path d="M100 6 L184 36 V104 C184 150 148 182 100 200 C52 182 16 150 16 104 V36 Z" fill="${CC[id].hex}"/>
     <path d="M100 22 L170 47 V104 C170 141 141 167 100 183 C59 167 30 141 30 104 V47 Z" fill="none" stroke="${CC[id].ink}" stroke-opacity=".28" stroke-width="2.5"/>
   </svg>
   <div class="badge__text"><span class="badge__code" style="color:${CC[id].ink};font-size:${Math.min(size === 'lg' ? 38 : 22, Math.floor((size === 'lg' ? 118 : 70) / (code.length * 0.62)))}px">${esc(code)}</span></div>
@@ -77,12 +76,17 @@ function page({ name, eyebrow, title, mark, markCert, lead, stats, body, source,
 </main>
 <script>
 const links = ${JSON.stringify(links)};
-function draw(){const sheet=document.getElementById('sheet').getBoundingClientRect(),svg=document.getElementById('links');svg.setAttribute('width',sheet.width);svg.setAttribute('height',sheet.height);let s='<defs><marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="#02093a"/></marker></defs>';
+function draw(){const sheet=document.getElementById('sheet').getBoundingClientRect(),svg=document.getElementById('links');svg.setAttribute('width',sheet.width);svg.setAttribute('height',sheet.height);
+let s='<defs><marker id="ah" viewBox="0 0 16 16" refX="13" refY="8" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2.5 L14 8 L2 13.5 L5 8 Z" fill="#02093a" stroke="#02093a" stroke-width="1.2" stroke-linejoin="round"/></marker></defs>';
 for(const [a,b,label,o={}] of links){const A=document.querySelector(a).getBoundingClientRect(),B=document.querySelector(b).getBoundingClientRect();
- const ax=A.left+A.width*(o.ax??.5)-sheet.left, ay=(o.aside==='top'?A.top:A.bottom)-sheet.top+(o.ady??0), bx=B.left+B.width*(o.bx??.5)-sheet.left, by=(o.bside==='bottom'?B.bottom:B.top)-sheet.top+(o.bdy??0);
- const c=o.curve??0.5, d='M'+ax+','+ay+' C'+ax+','+(ay+(by-ay)*c)+' '+bx+','+(by-(by-ay)*c)+' '+bx+','+by;
- s+='<path d="'+d+'" fill="none" stroke="#02093a" stroke-opacity=".14" stroke-width="9" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#02093a" stroke-width="2.4" stroke-dasharray="'+(o.dash||'7 7')+'" stroke-linecap="round" marker-end="url(#ah)"/>';
- if(label){const mx=(ax+bx)/2+(o.lx??0), my=(ay+by)/2+(o.ly??0), w=label.length*7.4+34;s+='<g><rect x="'+(mx-w/2)+'" y="'+(my-17)+'" width="'+w+'" height="34" rx="17" fill="#02093a"/><text x="'+mx+'" y="'+(my+5)+'" fill="#fff" font-family="Inter" font-size="13.5" font-weight="600" text-anchor="middle">'+label+'</text></g>';}}
+ const ax=A.left+A.width*(o.ax??.5)-sheet.left, ay=(o.aside==='top'?A.top:A.bottom)-sheet.top+(o.ady??0), bx=B.left+B.width*(o.bx??.5)-sheet.left;
+ const by=(o.bside==='bottom'?B.bottom+3:B.top-3)-sheet.top+(o.bdy??0), dir=by>ay?1:-1, my=o.my!==undefined?ay+o.my*dir:(ay+by)/2, r=Math.min(18,Math.abs(bx-ax)/2,Math.abs(my-ay));
+ let d;
+ if(Math.abs(bx-ax)<1){d='M'+ax+','+ay+' V'+by;}
+ else{const sx=bx>ax?1:-1;d='M'+ax+','+ay+' V'+(my-r*dir)+' Q'+ax+','+my+' '+(ax+r*sx)+','+my+' H'+(bx-r*sx)+' Q'+bx+','+my+' '+bx+','+(my+r*dir)+' V'+by;}
+ s+='<circle cx="'+ax+'" cy="'+ay+'" r="4.5" fill="#fff" stroke="#02093a" stroke-width="2.2"/>';
+ s+='<path d="'+d+'" fill="none" stroke="#02093a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'+(o.dash?' stroke-dasharray="'+o.dash+'"':'')+' marker-end="url(#ah)"/>';
+ if(label){const mx=(o.lxAbs??((ax+bx)/2))+(o.lx??0), lyy=my+(o.ly??0), w=label.length*7.1+32;s+='<g><rect x="'+(mx-w/2)+'" y="'+(lyy-15)+'" width="'+w+'" height="30" rx="15" fill="#02093a"/><text x="'+mx+'" y="'+(lyy+5)+'" fill="#fff" font-family="Inter" font-size="13" font-weight="600" text-anchor="middle">'+label+'</text></g>';}}
 svg.innerHTML=s;} document.fonts.ready.then(draw);
 </script></body></html>`;
 }
@@ -138,7 +142,7 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:68px;lin
 .step--stack .step__text{margin-top:3px;font-size:13.5px}
 /* badge */
 .lane__badge{display:flex;justify-content:center;margin-top:-8px}
-.badge{position:relative;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 22px 26px rgba(2,9,58,.22))}
+.badge{position:relative;display:flex;flex-direction:column;align-items:center;}
 .badge--lg .badge__shape{width:150px;height:172px}
 .badge__text{position:absolute;top:0;left:0;right:0;height:150px;display:grid;place-items:center}
 .badge--lg .badge__text{height:150px}
@@ -250,7 +254,7 @@ P['industrial-hygiene'] = page({ name: 'industrial-hygiene', eyebrow: 'Pathway g
       { icon: 'shield-check', cert: 'csp', title: 'CIH also opens the CSP', text: 'The CIH is on BCSP’s list of qualified credentials for the Certified Safety Professional.' }]),
   source: SRC });
 
-P.environmental = page({ name: 'environmental', eyebrow: 'Pathway guide · Environmental', title: 'Becoming a Qualified Environmental Professional', mark: 'Environmental Professional', markCert: 'qep', stats: { glow: 'epi', items: [['2', 'ways in'], ['7 yrs', 'to upgrade EPI to QEP']] },
+P.environmental = page({ name: 'environmental', eyebrow: 'Pathway guide · Environmental', title: 'Becoming a Qualified Environmental Professional', mark: 'Qualified', markCert: 'qep', stats: { glow: 'epi', items: [['2', 'ways in'], ['7 yrs', 'to upgrade EPI to QEP']] },
   lead: 'Go straight to the QEP with experience, or start as a student with the EPI designation and upgrade later.',
   body: lane({ id: 'qep', cert: 'qep', body: 'BGC', title: 'Route 1 · Straight to QEP', meta: 'For experienced professionals', metaIcon: 'briefcase', code: 'QEP', name: 'Qualified Environmental Professional', steps: [
       { icon: 'school', kicker: 'Education + experience', options: [{ title: 'Science degree + 5 years', text: 'Environmental, science, engineering or maths.' }, { title: 'Any bachelor’s + 8 years', text: 'Professional environmental work.' }] },
@@ -262,7 +266,7 @@ P.environmental = page({ name: 'environmental', eyebrow: 'Pathway guide · Envir
       { icon: 'clipboard-check', kicker: 'Exam', title: 'Pass the GES exam', text: 'Passing awards the EPI designation.' }] })
     + notes([{ icon: 'stairs-up', cert: 'qep', title: 'EPI → QEP within seven years', text: 'Gain five years of professional environmental experience and pass the QEP exam. No GES retake.' },
       { icon: 'info-circle', title: 'EPI is a designation', text: 'EPI is an interim step towards QEP, not a certification in its own right.' }]),
-  links: [['#badge-epi .badge__shape', '#badge-qep .badge__name', 'Upgrade within 7 years', { aside: 'top', bside: 'bottom', ax: .5, bx: .5, curve: .5, ady: 8, bdy: 12, lx: -110 }]],
+  links: [['#badge-epi .badge__shape', '#badge-qep .badge__name', 'Upgrade within 7 years', { aside: 'top', bside: 'bottom', ax: .5, bx: .5, ady: 8, bdy: 10, lx: -100, dash: '6 6' }]],
   source: SRC });
 
 P.training = page({ name: 'training', eyebrow: 'Pathway guide · Training', title: 'Your route to the CIT', mark: 'CIT', markCert: 'cit', stats: { glow: 'cit', items: [['135 h', 'of SH&E training work'], ['0', 'minimum education']] },
@@ -325,10 +329,81 @@ P['project-management'] = page({ name: 'project-management', eyebrow: 'Pathway g
   </div>`;
   P.overview = page({ name: 'overview', eyebrow: 'Pathway guide · Overview', title: 'Find your HSE pathway', mark: 'HSE pathway', markCert: 'asp', stats: { glow: 'pmp', items: [['8', 'certifications'], ['10', 'courses and grades']] },
     lead: 'Professional certifications and certificate courses on one map. Each credential keeps its own colour across iparkar.com.',
-    body, links: [['#q', '#ra .route__head', '', { ax: .25, bx: .5, curve: .5, dash: '1 0' }], ['#q', '#rb .route__head', '', { ax: .75, bx: .5, curve: .5, dash: '1 0' }]],
+    body, links: [['#q', '#ra .route__head', '', { ax: .3, bx: .5 }], ['#q', '#rb .route__head', '', { ax: .7, bx: .5 }]],
     source: 'iParkar Learning is independent of the awarding bodies shown · checked Dec 2026 · always confirm current requirements' });
 }
 
+// ---------- iParkar design system layer (tokens from styles.css) ----------
+const DS = `
+:root{--midnight:#02093a;--marigold:#ffb110;--action-blue:#0075de;--paper:#f6f5f4;--ink:#000;--graphite:#615d59;--hair:rgba(0,0,0,.08);--sky-tint:#e6f3fe;--r-card:12px;--r-btn:8px}
+html,body{background:var(--paper)}
+body{color:var(--ink)}
+.sheet{background:var(--paper)}
+.glow{display:none}
+h1{font-family:Inter,sans-serif;font-weight:600;font-size:64px;line-height:1.08;letter-spacing:-2.2px;color:var(--ink)}
+.mark{display:inline-block;padding:.06em .32em .12em;border-radius:9999px;background:var(--c);color:var(--c-ink);line-height:1;white-space:nowrap}
+.mark::after{display:none}
+.lead{font-family:"Source Serif 4",Georgia,serif;font-size:21px;line-height:1.55;color:var(--graphite)}
+.eyebrow{font-size:15px;color:var(--ink)}
+.eyebrow__muted{letter-spacing:0;text-transform:none;font-size:15px;font-weight:500;color:var(--graphite)}
+.stats li{background:#fff;border:1px solid var(--hair);border-radius:var(--r-card);box-shadow:none;backdrop-filter:none}
+.stats strong{font-family:Inter,sans-serif;font-weight:700;font-size:36px;letter-spacing:-1.2px;color:var(--midnight)}
+.stats span{color:var(--graphite);font-weight:500}
+.lane,.route,.stair,.mini,.note{border-radius:var(--r-card);border:1px solid var(--hair);background:#fff;box-shadow:0 .7px 1.5px rgba(0,0,0,.015),0 3px 9px rgba(0,0,0,.03)}
+.lane{padding:30px 32px 32px;border-top:6px solid var(--c)}
+.lane::before{display:none}
+.lane__body{border-radius:9999px;padding:5px 12px;font-size:12px;font-weight:600;letter-spacing:.12px;background:var(--midnight)}
+.lane__title{font-size:22px;font-weight:700;letter-spacing:-.242px}
+.lane__meta{border-radius:9999px;background:var(--paper);color:var(--ink);font-weight:500;font-size:13px}
+.lane__meta svg{color:var(--c-tone)}
+.lane__track{height:3px;background:var(--c);opacity:1}
+.lane__track::after{border-left-color:var(--c)}
+.step__medal{box-shadow:0 0 0 6px #fff,0 0 0 7px var(--hair)}
+.step__icon{background:var(--c-soft);color:var(--c-tone)}
+.step__num{background:var(--midnight)}
+.step__kicker{font-size:12px;letter-spacing:.12px;text-transform:none;font-weight:600;color:var(--graphite)}
+.step__title{font-size:19px;letter-spacing:-.242px}
+.step__text{color:var(--graphite)}
+.step__chip{border-radius:9999px;background:var(--sky-tint);color:var(--midnight);font-weight:500}
+.step__option{border-radius:var(--r-btn);background:var(--paper);border:0}
+.step__or{letter-spacing:.12px;text-transform:none;font-weight:600;color:var(--graphite)}
+.badge__name{font-weight:600}
+.outcome{border-radius:var(--r-card);border:1px dashed rgba(0,0,0,.2);background:var(--paper)}
+.outcome__icon{border-radius:var(--r-btn);box-shadow:none;border:1px solid var(--hair)}
+.outcome__kicker{text-transform:none;letter-spacing:.12px;font-weight:600;color:var(--graphite)}
+.note{background:#fff}
+.note__icon{border-radius:var(--r-btn);background:var(--midnight)}
+.note__icon[style]{background:var(--c);color:var(--c-ink)}
+.note p,.mini p,.stair p{color:var(--graphite)}
+.cpill{background:var(--c);box-shadow:none;font-weight:600;font-size:14.5px;padding:8px 15px 8px 12px}
+.cpill::before{opacity:.45}
+.question{border-radius:var(--r-card);box-shadow:none;background:var(--midnight)}
+.question__icon{border-radius:var(--r-btn);background:var(--marigold)}
+.question h2{font-family:Inter,sans-serif;font-weight:700;font-size:30px;letter-spacing:-.8px}
+.question p{color:#c9cbe0}
+.route{overflow:hidden}
+.route__head{background:var(--midnight)}
+.route--b .route__head{background:var(--marigold);color:var(--ink)}
+.route__head .k{text-transform:none;letter-spacing:.12px;font-weight:600;font-size:13px}
+.route__head h3{font-family:Inter,sans-serif;font-weight:700;font-size:30px;letter-spacing:-.8px}
+.route__head p{font-family:"Source Serif 4",serif;font-size:17px}
+.route__head p.k{font-family:Inter,sans-serif;font-size:13px}
+.route__head .ic{border-radius:var(--r-btn)}
+.area__name span{border-radius:var(--r-btn);background:var(--paper)}
+.chain .or{text-transform:none;letter-spacing:0;font-weight:500;color:var(--graphite);font-size:13px}
+.stair{border-radius:var(--r-card) var(--r-card) var(--r-btn) var(--r-btn)}
+.stair__top{height:6px;border-radius:var(--r-card) var(--r-card) 0 0;background:var(--c)}
+.stair__k{text-transform:none;letter-spacing:.12px;font-weight:600;color:var(--graphite);font-size:13px}
+.stair h4{font-family:Inter,sans-serif;font-weight:700;font-size:25px;letter-spacing:-.6px}
+.riser{background:var(--midnight);box-shadow:0 0 0 5px var(--paper)}
+.req{border-radius:9999px;background:var(--paper);color:var(--ink);font-weight:500}
+.req svg{color:var(--c-tone)}
+.ground{background:rgba(0,0,0,.06);height:6px;border-radius:0 0 6px 6px}
+.foot{border-top:1px solid var(--hair)}
+.foot__brand{color:var(--graphite)}
+.foot p{color:var(--graphite)}
+`;
+
 fs.mkdirSync(root + 'diagrams/out', { recursive: true });
-for (const [name, html] of Object.entries(P)) fs.writeFileSync(root + `diagrams/out/${name}.html`, html.replace('</style>', extraCSS + '</style>'));
+for (const [name, html] of Object.entries(P)) fs.writeFileSync(root + `diagrams/out/${name}.html`, html.replace('</style>', extraCSS + DS + '</style>'));
 console.log('Wrote', Object.keys(P).map(n => `diagrams/out/${n}.html`).join(', '));

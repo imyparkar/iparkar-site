@@ -1741,7 +1741,8 @@ strong, b { font-weight: 700; }
 .pathway-figures__grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; }
 .pathway-figure { margin:0; display:flex; flex-direction:column; border:1px solid var(--border-hairline); border-radius:var(--radius-card); background:var(--white); overflow:hidden; }
 .pathway-figure--wide { grid-column:1 / -1; }
-.pathway-figure img { display:block; width:100%; height:auto; background:#fff; }
+.pathway-figure img { display:block; width:100%; height:auto; background:#fbfaf7; }
+.pathway-figure__open { display:block; cursor:zoom-in; }
 .pathway-figure figcaption { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:14px 20px; border-top:1px solid var(--border-hairline); font-size:14px; color:var(--graphite); }
 .pathway-figure figcaption strong { color:var(--ink); }
 .pathway-figure__dl { display:inline-flex; gap:12px; }

@@ -61,3 +61,18 @@ console.log('Passed: '+pages.length+' pages checked for titles, descriptions, H1
  for (const f of ['resources/study-courses/index.html','practice-exams/cih/index.html','certification-pathways/industrial-hygiene/cih/index.html'])
    assert(fs.readFileSync(f,'utf8').split('<main')[1].includes('href="/resources/study-courses/cih/"'), f+' → CIH course');
  assert(fs.readFileSync('sitemap.xml','utf8').includes('https://iparkar.com/resources/study-courses/cih/'),'sitemap has CIH course');}
+
+// Course pages (Dec 2026): every course page must be indexable (no noindex, canonical, in the sitemap) and carry schema.org Course data.
+{
+  const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+  const coursePages = ['resources/study-courses/asp/','resources/study-courses/csp/','resources/study-courses/cih/','resources/study-courses/pmp/','resources/sat/','resources/occupational-hygiene/',
+    'practice-exams/asp/','practice-exams/csp/','practice-exams/cih/','practice-exams/ges-epi/','practice-exams/qep/','practice-exams/cit/','practice-exams/pmp/'];
+  for (const p of coursePages) {
+    const h = fs.readFileSync(p + 'index.html', 'utf8');
+    assert.ok(!/noindex/i.test(h), `${p}: must not be noindex`);
+    assert.ok(h.includes(`<link rel="canonical" href="https://iparkar.com/${p}">`), `${p}: canonical`);
+    assert.ok(sitemap.includes(`<loc>https://iparkar.com/${p}</loc>`), `${p}: in sitemap.xml`);
+    assert.ok(h.includes('"@type":"Course"'), `${p}: Course structured data`);
+  }
+  console.log(`Passed: ${coursePages.length} course pages are indexable and carry Course structured data.`);
+}

@@ -1635,23 +1635,16 @@ strong, b { font-weight: 700; }
 .pxc .plan-mcard:hover, .px-plan.plan-mcard:hover { border-color:rgba(2,9,58,.35); transform:translateY(-2px); }
 .pxc .plan-mcard.is-selected, .px-plan.plan-mcard.is-selected, .pxc .plan-mcard--featured.is-selected { border:2px solid var(--midnight); box-shadow:0 0 0 4px rgba(2,9,58,.08), 0 18px 40px rgba(2,9,58,.16); transform:translateY(-6px); }
 .pxc .plan-mcard:focus-visible, .px-plan.plan-mcard:focus-visible { outline:3px solid var(--action-blue); outline-offset:3px; }
-.plan-mcard__check { position:absolute; top:-13px; left:50%; z-index:2; display:inline-flex; align-items:center; gap:5px; padding:4px 12px 4px 8px; border-radius:var(--radius-pill); background:var(--midnight); color:var(--white); font-size:12px; font-weight:600; line-height:1.4; white-space:nowrap; opacity:0; transform:translate(-50%, 6px) scale(.85); transition:opacity 200ms ease, transform 260ms cubic-bezier(.2,.8,.2,1); pointer-events:none; }
-.is-selected > .plan-mcard__check { opacity:1; transform:translate(-50%, 0) scale(1); }
-.plan-mcard__check path { stroke-dasharray:16; stroke-dashoffset:16; }
-.is-selected > .plan-mcard__check path { animation:plan-tick 380ms 120ms ease forwards; }
-.pxc .plan-mcard, .px-plan.plan-mcard { overflow:visible; }
+.is-selected > .is-selected > .pxc .plan-mcard, .px-plan.plan-mcard { overflow:visible; }
 .plan-mcard__band { border-radius:calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0; }
 .plan-mcard.is-selected .plan-mcard__band { box-shadow:inset 0 -3px 0 rgba(2,9,58,.18); }
 .plan-pop { animation:plan-pop 420ms cubic-bezier(.2,.8,.2,1); }
 @keyframes plan-pop { 0% { transform:translateY(0) scale(.98); } 55% { transform:translateY(-8px) scale(1.02); } 100% { transform:translateY(-6px) scale(1); } }
-@keyframes plan-tick { to { stroke-dashoffset:0; } }
-.pxc .plan-rail, .px-plans__grid { padding-top:16px; }
+.pxc .plan-rail, .px-plans__grid { padding-top:8px; }
 @media (max-width:760px) { .pxc .plan-mcard.is-selected { transform:none; } .plan-pop { animation:none; } }
 @media (prefers-reduced-motion: reduce) {
-  .pxc .plan-mcard, .px-plan.plan-mcard, .plan-mcard__check { transition:none; }
-  .pxc .plan-mcard.is-selected, .px-plan.plan-mcard.is-selected, .pxc .plan-mcard:hover, .px-plan.plan-mcard:hover { transform:none; }
-  .plan-pop, .is-selected > .plan-mcard__check path { animation:none; stroke-dashoffset:0; }
-}
+  .pxc .plan-mcard, .px-plan.plan-mcard,   .pxc .plan-mcard.is-selected, .px-plan.plan-mcard.is-selected, .pxc .plan-mcard:hover, .px-plan.plan-mcard:hover { transform:none; }
+  .plan-pop, .is-selected > }
 
 /* ---------- Header menu ---------- */
 .site-nav { border-bottom:1px solid var(--border-hairline); }

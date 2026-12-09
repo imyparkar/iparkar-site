@@ -11,10 +11,10 @@ for (const path of pages) {
  assert(html.includes('rel="canonical"')); assert(!html.includes('noindex'));
  const url='/'+path.replace(/index\.html$/,''); const inNav=html.includes(`href="${url}" aria-current="page"`);
  assert.equal((html.match(/aria-current="page"/g)||[]).length,(inNav?1:0)+(path==='index.html'?0:1),`${path}: aria-current`);
- // Navigation: only Resources and Practice Exam have dropdown toggles, in the requested order.
- const toggles=[...html.matchAll(/aria-label="([^"]+) menu" data-nav-toggle/g)].map(m=>m[1]); assert.deepEqual(toggles,['Resources','Practice Exam'],`${path}: toggles`);
- const menu=id=>{const m=html.match(new RegExp(`id="nav-menu-${id}">([\\s\\S]*?)</div></li>`)); return [...m[1].matchAll(/class="nav-menu__link[^"]*" href="([^"]+)"/g)].map(x=>x[1]);};
- assert.deepEqual(menu('resources'),['/resources/study-courses/','/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/sat/','/resources/occupational-hygiene/','/resources/reference-books/','/resources/learning-resources/'],`${path}: resources menu`);
+ // Navigation (Dec 2026): Pathways, Resources and Practice exams have dropdown menus, in this order.
+ const toggles=[...html.matchAll(/aria-label="([^"]+) menu" data-nav-toggle/g)].map(m=>m[1]); assert.deepEqual(toggles,['Pathways','Resources','Practice exams'],`${path}: toggles`);
+ const menu=id=>{const m=html.match(new RegExp(`id="nav-menu-${id}">([\\s\\S]*?)</div></li>`)); return [...m[1].matchAll(/class="nav-(?:menu__link|col__head)[^"]*" href="([^"]+)"/g)].map(x=>x[1]);};
+ assert.deepEqual(menu('resources'),['/resources/study-courses/','/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/#free-courses','/resources/sat/','/resources/occupational-hygiene/','/resources/reference-books/','/resources/learning-resources/','/live-quiz/'],`${path}: resources menu`);
  assert.deepEqual(menu('practice'),['asp','csp','cih','ges-epi','qep','cit','pmp'].map(c=>`/practice-exams/${c}/`),`${path}: practice menu`);
  assert(html.includes('href="/resources/" ') || html.includes('href="/resources/">'), `${path}: Resources label links to overview`);
  assert(html.includes('src="/nav.js"'),`${path}: nav.js`);
@@ -61,3 +61,18 @@ console.log('Passed: '+pages.length+' pages checked for titles, descriptions, H1
  for (const f of ['resources/study-courses/index.html','practice-exams/cih/index.html','certification-pathways/industrial-hygiene/cih/index.html'])
    assert(fs.readFileSync(f,'utf8').split('<main')[1].includes('href="/resources/study-courses/cih/"'), f+' → CIH course');
  assert(fs.readFileSync('sitemap.xml','utf8').includes('https://iparkar.com/resources/study-courses/cih/'),'sitemap has CIH course');}
+
+// Course pages (Dec 2026): every course page must be indexable (no noindex, canonical, in the sitemap) and carry schema.org Course data.
+{
+  const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
+  const coursePages = ['resources/study-courses/asp/','resources/study-courses/csp/','resources/study-courses/cih/','resources/study-courses/pmp/','resources/sat/','resources/occupational-hygiene/',
+    'practice-exams/asp/','practice-exams/csp/','practice-exams/cih/','practice-exams/ges-epi/','practice-exams/qep/','practice-exams/cit/','practice-exams/pmp/'];
+  for (const p of coursePages) {
+    const h = fs.readFileSync(p + 'index.html', 'utf8');
+    assert.ok(!/noindex/i.test(h), `${p}: must not be noindex`);
+    assert.ok(h.includes(`<link rel="canonical" href="https://iparkar.com/${p}">`), `${p}: canonical`);
+    assert.ok(sitemap.includes(`<loc>https://iparkar.com/${p}</loc>`), `${p}: in sitemap.xml`);
+    assert.ok(h.includes('"@type":"Course"'), `${p}: Course structured data`);
+  }
+  console.log(`Passed: ${coursePages.length} course pages are indexable and carry Course structured data.`);
+}

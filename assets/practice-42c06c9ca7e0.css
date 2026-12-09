@@ -1585,7 +1585,7 @@ html:not(.js) .nav-group:hover > .nav-menu, html:not(.js) .nav-group:focus-withi
 
 /* =====================================================================
    Dec 2026 refresh: certification colours, plan selection, header menu,
-   free courses group, pathway diagrams, typography consistency
+   free courses group, typography consistency
    ===================================================================== */
 
 /* ---------- Typography: every control and heading uses the design-system fonts ---------- */
@@ -1733,22 +1733,6 @@ strong, b { font-weight: 700; }
 .free-group__fine { margin:20px 0 0; font-size:13px; line-height:1.5; color:var(--graphite); }
 @media (max-width:860px) { .free-grid { grid-template-columns:1fr; } .free-group { padding:22px; } }
 @media (prefers-reduced-motion: reduce) { .free-card { transition:none; } .free-card:hover { transform:none; } }
-
-/* ---------- Pathway diagrams ---------- */
-.pathway-figures { margin-top:56px; }
-.pathway-figures__head h2 { margin:0 0 6px; font-size:clamp(26px,3vw,36px); letter-spacing:-.8px; }
-.pathway-figures__head p { margin:0 0 24px; max-width:720px; font-family:var(--font-serif); font-size:18px; line-height:1.55; color:var(--graphite); }
-.pathway-figures__grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; }
-.pathway-figure { margin:0; display:flex; flex-direction:column; border:1px solid var(--border-hairline); border-radius:var(--radius-card); background:var(--white); overflow:hidden; }
-.pathway-figure--wide { grid-column:1 / -1; }
-.pathway-figure img { display:block; width:100%; height:auto; background:#fff; }
-.pathway-figure figcaption { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:14px 20px; border-top:1px solid var(--border-hairline); font-size:14px; color:var(--graphite); }
-.pathway-figure figcaption strong { color:var(--ink); }
-.pathway-figure__dl { display:inline-flex; gap:12px; }
-.pathway-figure__dl a { font-size:13px; font-weight:600; color:var(--action-blue); text-decoration:none; }
-.pathway-figure__dl a:hover { text-decoration:underline; text-underline-offset:3px; }
-.pathway-figure--single { margin-top:32px; }
-@media (max-width:860px) { .pathway-figures__grid { grid-template-columns:1fr; } }
 
 /* Membership route strip: each grade carries its colour */
 .member-path__list li.cert { border-top:5px solid var(--cert); }

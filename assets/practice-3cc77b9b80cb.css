@@ -1736,7 +1736,7 @@ strong, b { font-weight: 700; }
 
 /* Membership route strip: each grade carries its colour */
 .member-path__list li.cert { border-top:5px solid var(--cert); }
-.member-path__multi .cert-dots { position:absolute; top:14px; right:14px; }
+.member-path__multi .cert-dots { margin-top:6px; }
 .free-card__body > p.free-card__cert { font-family:var(--font-sans); font-size:14px; color:var(--ink-90); }
 
 /* ---------- Colour key ---------- */

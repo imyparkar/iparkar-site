@@ -63,6 +63,7 @@
   function renderCert(id, options = {}) {
     const it = S.certifications.items.find((x) => x.id === id) || S.certifications.items[0];
     const list = (arr) => `<ol class="step-list">${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
+    const h = options.detail ? "h2" : "h4"; // detail pages have no section heading above these cards
     $("#cert-body").innerHTML = `
       <div class="cert-head">
         <div>
@@ -73,9 +74,9 @@
         <a class="ip-btn ip-btn--outlined" href="${esc(it.officialUrl)}" target="_blank" rel="noopener">Official page</a>
       </div>
       <div class="cert-cols">
-        <article class="ip-card"><h4 class="ip-card__title">Requirements</h4>${list(it.requirements)}</article>
-        <article class="ip-card"><h4 class="ip-card__title">Application process</h4>${list(it.application)}</article>
-        <article class="ip-card ip-card--tint"><h4 class="ip-card__title">Exam preparation</h4>${list(it.prep)}
+        <article class="ip-card"><${h} class="ip-card__title">Requirements</${h}>${list(it.requirements)}</article>
+        <article class="ip-card"><${h} class="ip-card__title">Application process</${h}>${list(it.application)}</article>
+        <article class="ip-card ip-card--tint"><${h} class="ip-card__title">Exam preparation</${h}>${list(it.prep)}
           ${it.prepCta ? `<a class="ip-btn ip-btn--dark" href="${esc(it.prepCta.href)}">${esc(it.prepCta.label)}</a>` : `<a class="ip-btn ip-btn--dark" href="#practice">Try free practice questions</a>`}</article>
       </div>
       <div class="link-list">${it.links.map((l) => `<a class="ip-btn ip-btn--ghost" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>`;
@@ -85,6 +86,7 @@
   /* ---------- Tab: Certificate courses ---------- */
   function renderCourses(provider) {
     const c = provider ? {...S.courses, title:provider+" courses", lead:provider+" qualifications for safety and environmental practice.", note:provider === "NEBOSH" ? "Enrol through an approved NEBOSH accredited Learning Partner. iParkar provides independent guidance and practice materials." : "Enrol through an approved IOSH Study Centre. iParkar provides independent guidance and practice materials.", items:S.courses.items.filter(it=>it.provider===provider)} : S.courses;
+    const h = provider ? "h2" : "h3";
     return `
       ${header(c.title, c.lead)}
       <div class="notice ip-card ip-card--tint" role="note"><span class="ip-pill ip-pill--progress">Note</span><span>${esc(c.note)}</span></div>
@@ -96,7 +98,7 @@
                 <span class="ip-pill ip-pill--white">${esc(it.provider)}</span>
                 <span class="course__level">${esc(it.level)}</span>
               </div>
-              <h3 class="course__title">${esc(it.name)}</h3>
+              <${h} class="course__title">${esc(it.name)}</${h}>
             </div>
             <p class="ip-card__body">${esc(it.summary)}</p>
             <dl class="facts">${it.facts.map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join("")}</dl>

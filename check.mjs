@@ -52,6 +52,8 @@ assert.equal((fs.readFileSync('sitemap.xml','utf8').match(/<loc>/g)||[]).length,
  for(const c of ['ASP','CSP','CIH','QEP','CIT']){const x=fs.readFileSync(`practice-exams/${c.toLowerCase()}/index.html`,'utf8'); assert(x.includes(`https://app.iparkar.com/courses/${c}?plan=90`),c);}
  assert(fs.readFileSync('practice-exams/ges-epi/index.html','utf8').includes('https://app.iparkar.com/courses/EPI?plan=180'));}
 for(const p of ['terms.html','privacy.html','refunds.html','404.html']){const h=fs.readFileSync(p,'utf8'); assert(h.includes('data-nav-toggle')&&h.includes('src="/nav.js"'),p+': shared header');}
+// Search metadata: descriptions fit, legal pages have one, no page says "coming soon" for a product on sale, and no page skips H2.
+for(const p of [...pages,'terms.html','privacy.html','refunds.html']){const h=fs.readFileSync(p,'utf8'); const d=h.match(/name="description" content="([^"]+)"/); assert(d&&d[1].replace(/&amp;/g,'&').length<=160,p+': description missing or over 160 characters'); assert(!/coming soon/i.test(d[1]),p+': description says coming soon'); assert(/<h2\b/.test(h),p+': no H2');}
 console.log('Passed: '+pages.length+' pages checked for titles, descriptions, H1s, canonical links, structured data and local links; legal pages use clean canonical URLs.');
 // CIH study course (CIH SPS Course/CLAUDE.md §12): page, links from the study-courses grid, the CIH practice exam and the CIH pathway card.
 {const h=fs.readFileSync('resources/study-courses/cih/index.html','utf8');
@@ -72,7 +74,9 @@ console.log('Passed: '+pages.length+' pages checked for titles, descriptions, H1
     assert.ok(!/noindex/i.test(h), `${p}: must not be noindex`);
     assert.ok(h.includes(`<link rel="canonical" href="https://iparkar.com/${p}">`), `${p}: canonical`);
     assert.ok(sitemap.includes(`<loc>https://iparkar.com/${p}</loc>`), `${p}: in sitemap.xml`);
-    assert.ok(h.includes('"@type":"Course"'), `${p}: Course structured data`);
+    const type = p.startsWith('practice-exams/') ? 'Product' : 'Course'; // question banks are Products; taught courses are Courses
+    assert.ok(h.includes(`"@type":"${type}"`), `${p}: ${type} structured data`);
+    if (type === 'Product') assert.ok(!h.includes('"@type":"Course"'), `${p}: a practice exam is not a Course`);
   }
-  console.log(`Passed: ${coursePages.length} course pages are indexable and carry Course structured data.`);
+  console.log(`Passed: ${coursePages.length} course pages are indexable and carry Course or Product structured data.`);
 }

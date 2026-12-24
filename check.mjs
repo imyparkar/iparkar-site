@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const newPages=['resources/study-courses/index.html','resources/study-courses/asp/index.html','resources/study-courses/csp/index.html','resources/study-courses/cih/index.html','resources/study-courses/pmp/index.html','resources/sat/index.html','resources/occupational-hygiene/index.html','resources/learning-resources/index.html',...['asp','csp','cih','ges-epi','qep','cit','pmp'].map(c=>`practice-exams/${c}/index.html`)];
+const newPages=['resources/study-courses/index.html','resources/study-courses/asp/index.html','resources/study-courses/csp/index.html','resources/study-courses/cih/index.html','resources/study-courses/pmp/index.html','resources/sat/index.html','resources/occupational-hygiene/index.html','resources/learning-resources/index.html',...['asp','csp','cih','ges-epi','qep','cit','pmp','english-b2'].map(c=>`practice-exams/${c}/index.html`)];
 const pages=[...newPages,'contact/index.html','verify/index.html','resources/reference-books/index.html','certificate-courses/nebosh/index.html','certificate-courses/iosh/index.html','certificate-courses/level-3/index.html','certificate-courses/level-6/index.html','certificate-courses/membership-pathways/index.html','certification-pathways/environmental/epi/index.html','certification-pathways/environmental/qep/index.html','certification-pathways/safety/asp/index.html','certification-pathways/safety/csp/index.html','certification-pathways/safety/cfps/index.html','certification-pathways/industrial-hygiene/cih/index.html','certificate-courses/bohs/index.html','certification-pathways/industrial-hygiene/certoh/index.html','certification-pathways/select/index.html','certification-pathways/safety/index.html','certification-pathways/industrial-hygiene/index.html','certification-pathways/environmental/index.html','certification-pathways/training/index.html','certification-pathways/training/cit/index.html','certification-pathways/project-management/index.html','certification-pathways/project-management/pmp/index.html','index.html','about/index.html','certification-pathways/index.html','certificate-courses/index.html','resources/index.html','live-quiz/index.html','practice-exams/index.html'];
 const titles=new Set(), descriptions=new Set();
 for (const path of pages) {
@@ -15,7 +15,7 @@ for (const path of pages) {
  const toggles=[...html.matchAll(/aria-label="([^"]+) menu" data-nav-toggle/g)].map(m=>m[1]); assert.deepEqual(toggles,['Pathways','Resources','Practice exams'],`${path}: toggles`);
  const menu=id=>{const m=html.match(new RegExp(`id="nav-menu-${id}">([\\s\\S]*?)</div></li>`)); return [...m[1].matchAll(/class="nav-(?:menu__link|col__head)[^"]*" href="([^"]+)"/g)].map(x=>x[1]);};
  assert.deepEqual(menu('resources'),['/resources/study-courses/','/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/#free-courses','/resources/sat/','/resources/occupational-hygiene/','/resources/reference-books/','/resources/learning-resources/','/live-quiz/'],`${path}: resources menu`);
- assert.deepEqual(menu('practice'),['asp','csp','cih','ges-epi','qep','cit','pmp'].map(c=>`/practice-exams/${c}/`),`${path}: practice menu`);
+ assert.deepEqual(menu('practice'),['asp','csp','cih','ges-epi','qep','cit','pmp','english-b2'].map(c=>`/practice-exams/${c}/`),`${path}: practice menu`);
  assert(html.includes('href="/resources/" ') || html.includes('href="/resources/">'), `${path}: Resources label links to overview`);
  assert(html.includes('src="/nav.js"'),`${path}: nav.js`);
  for(const match of html.matchAll(/(?:src|href)="(\/(?!\/)[^"?#]*)(?:[?#]([^" ]*))?"/g)) {
@@ -36,7 +36,7 @@ assert(fs.readFileSync('certificate-courses/bohs/index.html','utf8').includes('M
 {const h=fs.readFileSync('certificate-courses/iosh/index.html','utf8'); assert(h.indexOf('id="iosh-certificate"')<h.indexOf('id="iosh-diploma"'),'IOSH Level 3 card first');}
 for(const p of ['terms','privacy','refunds']){const h=fs.readFileSync(p+'.html','utf8'); assert(h.includes(`rel="canonical" href="https://iparkar.com/${p}"`),p+': canonical'); assert(!/href="[^"]*\.html"/.test(h),p+': .html link');}
 assert(!fs.readFileSync('live-quiz/index.html','utf8').includes('<iframe')); // click-to-load only
-assert.equal((fs.readFileSync('sitemap.xml','utf8').match(/<loc>/g)||[]).length,49);
+assert.equal((fs.readFileSync('sitemap.xml','utf8').match(/<loc>/g)||[]).length,50);
 {const sm=fs.readFileSync('sitemap.xml','utf8'); for(const p of newPages) assert(sm.includes(`<loc>https://iparkar.com/${p.replace(/index\.html$/,'')}</loc>`),'sitemap '+p);}
 // Resources overview links to all four courses and both resource pages; practice overview lists all seven packages.
 {const h=fs.readFileSync('resources/index.html','utf8'); for(const r of ['/resources/study-courses/asp/','/resources/study-courses/csp/','/resources/study-courses/cih/','/resources/study-courses/pmp/','/resources/sat/','/resources/occupational-hygiene/','/resources/reference-books/','/resources/learning-resources/']) assert(h.split('<main')[1].includes(`href="${r}"`),'resources overview → '+r);
@@ -79,4 +79,15 @@ console.log('Passed: '+pages.length+' pages checked for titles, descriptions, H1
     if (type === 'Product') assert.ok(!h.includes('"@type":"Course"'), `${p}: a practice exam is not a Course`);
   }
   console.log(`Passed: ${coursePages.length} course pages are indexable and carry Course or Product structured data.`);
+}
+// Free B2 English practice tests (Dec 2026): links from the overviews, header photo, and the independence note.
+{
+  const p = 'practice-exams/english-b2/', h = fs.readFileSync(p + 'index.html', 'utf8'), main = h.split('<main')[1];
+  for (const f of ['index.html', 'resources/index.html', 'practice-exams/index.html']) assert.ok(fs.readFileSync(f, 'utf8').split('<main')[1].includes(`href="/${p}"`), `${f} → English tests`);
+  assert.ok(main.includes('https://app.iparkar.com/english"') && main.includes('https://app.iparkar.com/signup?next=%2Fenglish"'), 'English: app links');
+  assert.ok(main.includes('not produced or endorsed by PSI Services'), 'English: independence note');
+  assert.match(main, /<img src="[^"]+" alt="[^"]{20,}" width="\d+" height="\d+"/, 'English: header photo with alt text and size');
+  const image = h.match(/property="og:image" content="https:\/\/iparkar\.com\/([^"]+)"/)[1]; assert.ok(fs.existsSync(image), 'English: og:image file');
+  for (const m of main.matchAll(/srcset="([^"]+)"/g)) for (const c of m[1].split(',')) assert.ok(fs.existsSync(c.trim().split(' ')[0].slice(1)), `English: missing ${c}`);
+  console.log('Passed: English practice tests page.');
 }

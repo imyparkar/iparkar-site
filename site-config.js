@@ -65,6 +65,7 @@ window.SITE = {
     certiosh:             { label: "CertIOSH",         hex: "#FF7A2F", ink: "#000000", name: "Orange" },
     cmiosh:               { label: "CMIOSH",           hex: "#02093A", ink: "#FFFFFF", name: "Midnight" },
     cfiosh:               { label: "CFIOSH",           hex: "#8A6A2B", ink: "#FFFFFF", name: "Bronze" },
+    english:              { label: "English B2",       hex: "#5CD6C0", ink: "#000000", name: "Aqua" },
   },
 
   /* ---------- Top navigation (desktop and mobile share this list) ----------
@@ -110,6 +111,7 @@ window.SITE = {
       { id: "pxQEP", label: "QEP",     href: "/practice-exams/qep/", dots: ["qep"], desc: "Qualified Environmental Professional" },
       { id: "pxCIT", label: "CIT",     href: "/practice-exams/cit/", dots: ["cit"], desc: "Certified Instructional Trainer" },
       { id: "pxPMP", label: "PMP",     href: "/practice-exams/pmp/", dots: ["pmp"], desc: "Project Management Professional", status: "New" },
+      { id: "english", label: "English B2", href: "/practice-exams/english-b2/", dots: ["english"], desc: "Five free full-length tests", status: "Free" },
     ] },
     { id: "about",          label: "About us",               href: "/about/" },
   ],

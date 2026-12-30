@@ -85,6 +85,7 @@ console.log('Passed: '+pages.length+' pages checked for titles, descriptions, H1
   const p = 'practice-exams/english-b2/', h = fs.readFileSync(p + 'index.html', 'utf8'), main = h.split('<main')[1];
   for (const f of ['index.html', 'resources/index.html', 'practice-exams/index.html']) assert.ok(fs.readFileSync(f, 'utf8').split('<main')[1].includes(`href="/${p}"`), `${f} → English tests`);
   assert.ok(main.includes('https://app.iparkar.com/english"') && main.includes('https://app.iparkar.com/signup?next=%2Fenglish"'), 'English: app links');
+  assert.ok(main.includes('https://app.iparkar.com/english/practice"'), 'English: link to the practice modules');
   assert.ok(main.includes('not produced or endorsed by PSI Services'), 'English: independence note');
   assert.match(main, /<img src="[^"]+" alt="[^"]{20,}" width="\d+" height="\d+"/, 'English: header photo with alt text and size');
   const image = h.match(/property="og:image" content="https:\/\/iparkar\.com\/([^"]+)"/)[1]; assert.ok(fs.existsSync(image), 'English: og:image file');
